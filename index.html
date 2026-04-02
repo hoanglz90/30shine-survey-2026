@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khảo sát Thu nhập 2026 | 30Shine</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+  :root {
+    --navy: #1B3A6B;
+    --navy-light: #2a4f8a;
+    --navy-dark: #122a50;
+    --bg: #f5f7fb;
+    --white: #ffffff;
+    --gray-50: #f8f9fc;
+    --gray-100: #eef1f6;
+    --gray-200: #dce1ea;
+    --gray-400: #9aa5b8;
+    --gray-600: #5a6578;
+    --gray-800: #2d3340;
+    --red: #e53e3e;
+    --green: #38a169;
+    --radius: 12px;
+    --shadow: 0 1px 3px rgba(27,58,107,0.08), 0 4px 12px rgba(27,58,107,0.05);
+    --shadow-lg: 0 4px 6px rgba(27,58,107,0.07), 0 10px 24px rgba(27,58,107,0.1);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--gray-800);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  .header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+    color: white;
+    padding: 28px 20px 24px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(27,58,107,0.3);
+  }
+  .header-logo { font-size: 22px; font-weight: 800; letter-spacing: 2px; margin-bottom: 4px; }
+  .header-logo span { color: #7eb8f7; }
+  .header-sub { font-size: 13px; opacity: 0.8; font-weight: 400; }
+
+  .progress-wrap {
+    background: var(--white);
+    padding: 16px 20px 12px;
+    border-bottom: 1px solid var(--gray-200);
+    position: sticky;
+    top: 82px;
+    z-index: 99;
+  }
+  .progress-labels { display: flex; justify-content: space-between; font-size: 12px; color: var(--gray-400); margin-bottom: 8px; font-weight: 500; }
+  .progress-labels .current { color: var(--navy); font-weight: 600; }
+  .progress-bar { width: 100%; height: 6px; background: var(--gray-200); border-radius: 3px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--navy), var(--navy-light)); border-radius: 3px; transition: width 0.4s ease; }
+  .progress-steps { display: flex; gap: 4px; margin-top: 10px; }
+  .progress-step { flex: 1; height: 4px; border-radius: 2px; background: var(--gray-200); transition: background 0.3s; }
+  .progress-step.done { background: var(--navy); }
+  .progress-step.active { background: var(--navy-light); }
+
+  .container { max-width: 640px; margin: 0 auto; padding: 20px 16px 100px; }
+
+  .section { display: none; animation: fadeIn 0.3s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+  .section-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .section-badge {
+    display: inline-block; background: var(--navy); color: white;
+    font-size: 11px; font-weight: 700; padding: 4px 10px;
+    border-radius: 6px; letter-spacing: 1px; margin-bottom: 12px;
+  }
+  .section-title { font-size: 20px; font-weight: 700; color: var(--navy); margin-bottom: 6px; line-height: 1.3; }
+  .section-desc { font-size: 14px; color: var(--gray-600); }
+
+  .intro-banner {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+    color: white; border-radius: var(--radius);
+    padding: 28px 24px; margin-bottom: 16px; box-shadow: var(--shadow-lg);
+  }
+  .intro-banner h2 { font-size: 20px; margin-bottom: 12px; font-weight: 700; }
+  .intro-banner p { font-size: 14px; opacity: 0.9; line-height: 1.7; }
+  .intro-meta { display: flex; gap: 16px; margin-top: 16px; font-size: 13px; font-weight: 500; }
+  .intro-meta span { background: rgba(255,255,255,0.15); padding: 6px 12px; border-radius: 8px; }
+
+  .question {
+    background: var(--white); border-radius: var(--radius);
+    padding: 24px; margin-bottom: 12px; box-shadow: var(--shadow);
+  }
+  .question-label { font-size: 15px; font-weight: 600; color: var(--gray-800); margin-bottom: 16px; line-height: 1.5; }
+  .question-label .q-id { color: var(--navy); font-weight: 700; }
+  .required::after { content: ' *'; color: var(--red); }
+
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .option-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 12px 14px; border: 2px solid var(--gray-200);
+    border-radius: 10px; cursor: pointer; transition: all 0.2s;
+    font-size: 14px; line-height: 1.5;
+  }
+  .option-item:hover { border-color: var(--navy-light); background: var(--gray-50); }
+  .option-item.selected { border-color: var(--navy); background: rgba(27,58,107,0.04); }
+  .option-item input { display: none; }
+  .option-dot {
+    width: 20px; height: 20px; min-width: 20px;
+    border: 2px solid var(--gray-400); border-radius: 50%;
+    margin-top: 1px; transition: all 0.2s; position: relative;
+  }
+  .option-item.selected .option-dot { border-color: var(--navy); background: var(--navy); }
+  .option-item.selected .option-dot::after {
+    content: ''; position: absolute; top: 4px; left: 4px;
+    width: 8px; height: 8px; background: white; border-radius: 50%;
+  }
+  .option-check {
+    width: 20px; height: 20px; min-width: 20px;
+    border: 2px solid var(--gray-400); border-radius: 6px;
+    margin-top: 1px; transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .option-item.selected .option-check { border-color: var(--navy); background: var(--navy); }
+  .option-item.selected .option-check::after { content: '\2713'; color: white; font-size: 13px; font-weight: 700; }
+
+  .likert { display: flex; gap: 0; justify-content: space-between; }
+  .likert-item {
+    flex: 1; display: flex; flex-direction: column; align-items: center;
+    gap: 8px; cursor: pointer; padding: 12px 4px;
+    border-radius: 10px; transition: all 0.2s;
+  }
+  .likert-item:hover { background: var(--gray-50); }
+  .likert-item.selected { background: rgba(27,58,107,0.06); }
+  .likert-circle {
+    width: 40px; height: 40px;
+    border: 2px solid var(--gray-200); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 16px; color: var(--gray-400); transition: all 0.2s;
+  }
+  .likert-item.selected .likert-circle { border-color: var(--navy); background: var(--navy); color: white; }
+  .likert-label { font-size: 11px; color: var(--gray-400); text-align: center; line-height: 1.3; }
+  .likert-item.selected .likert-label { color: var(--navy); font-weight: 600; }
+
+  .text-input {
+    width: 100%; padding: 12px 16px;
+    border: 2px solid var(--gray-200); border-radius: 10px;
+    font-size: 14px; font-family: inherit; resize: vertical;
+    transition: border-color 0.2s; line-height: 1.6;
+  }
+  .text-input:focus { outline: none; border-color: var(--navy); }
+  .char-count { font-size: 12px; color: var(--gray-400); text-align: right; margin-top: 4px; }
+
+  .nav-bar {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: var(--white); padding: 12px 16px;
+    display: flex; gap: 12px; justify-content: center;
+    box-shadow: 0 -2px 12px rgba(0,0,0,0.08); z-index: 100;
+  }
+  .nav-bar .btn {
+    flex: 1; max-width: 300px; padding: 14px 24px;
+    border: none; border-radius: 10px; font-size: 15px;
+    font-weight: 600; font-family: inherit; cursor: pointer; transition: all 0.2s;
+  }
+  .btn-back { background: var(--gray-100); color: var(--gray-600); }
+  .btn-back:hover { background: var(--gray-200); }
+  .btn-next { background: var(--navy); color: white; }
+  .btn-next:hover { background: var(--navy-light); }
+  .btn-next:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-submit { background: var(--green); color: white; }
+  .btn-submit:hover { background: #2f8a59; }
+
+  .question.error { border-left: 3px solid var(--red); }
+  .error-msg { color: var(--red); font-size: 13px; margin-top: 8px; display: none; }
+  .question.error .error-msg { display: block; }
+
+  .thank-you { text-align: center; padding: 60px 24px; }
+  .thank-you .icon {
+    width: 80px; height: 80px; background: var(--green); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 24px; font-size: 36px; color: white;
+  }
+  .thank-you h2 { font-size: 24px; color: var(--navy); margin-bottom: 12px; }
+  .thank-you p { color: var(--gray-600); font-size: 15px; max-width: 400px; margin: 0 auto; line-height: 1.7; }
+
+  .loading-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(255,255,255,0.9); z-index: 200;
+    align-items: center; justify-content: center; flex-direction: column; gap: 16px;
+  }
+  .loading-overlay.show { display: flex; }
+  .spinner {
+    width: 40px; height: 40px;
+    border: 4px solid var(--gray-200); border-top-color: var(--navy);
+    border-radius: 50%; animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  @media (max-width: 480px) {
+    .section-card, .question { padding: 20px 16px; }
+    .likert-circle { width: 36px; height: 36px; font-size: 14px; }
+    .header { padding: 20px 16px; }
+  }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-logo">30<span>SHINE</span></div>
+  <div class="header-sub">Khảo sát Cơ chế Thu nhập 2026</div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-labels">
+    <span class="current" id="progress-text">Phần A — Thông tin</span>
+    <span id="progress-pct">0%</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+  <div class="progress-steps" id="progress-steps"></div>
+</div>
+
+<div class="container" id="form-container">
+
+  <!-- INTRO -->
+  <div class="section active" data-section="intro">
+    <div class="intro-banner">
+      <h2>Xin chào bạn!</h2>
+      <p>Đầu năm 2026, Công ty đã thiết kế lại toàn bộ chính sách thu nhập và gửi bản đề xuất riêng tới từng người. Để chính sách này thực sự đúng và công bằng, chúng tôi cần nghe thẳng từ bạn.</p>
+      <p style="margin-top:10px">Câu trả lời của bạn sẽ được tổng hợp để làm căn cứ điều chỉnh chính sách — thông tin chỉ dùng cho mục đích này.</p>
+      <div class="intro-meta">
+        <span>~10 phút</span>
+        <span>34 câu hỏi</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION A -->
+  <div class="section" data-section="A">
+    <div class="section-card">
+      <div class="section-badge">PHẦN A</div>
+      <div class="section-title">Thông tin của bạn</div>
+      <div class="section-desc">Thông tin để phân loại và phân tích theo nhóm</div>
+    </div>
+
+    <div class="question" data-q="A0" data-required="true">
+      <div class="question-label required"><span class="q-id">A0.</span> Họ và tên:</div>
+      <input type="text" class="text-input" placeholder="Điền họ và tên đầy đủ" data-field="A0">
+      <div class="error-msg">Vui lòng điền họ tên</div>
+    </div>
+
+    <div class="question" data-q="A1" data-required="true">
+      <div class="question-label required"><span class="q-id">A1.</span> Bạn thuộc Khối/Bộ phận nào?</div>
+      <div class="options" data-field="A1" data-type="radio">
+        <label class="option-item"><input type="radio" name="A1" value="Khối Vận hành"><span class="option-dot"></span>Khối Vận hành</label>
+        <label class="option-item"><input type="radio" name="A1" value="Khối Thương mại"><span class="option-dot"></span>Khối Thương mại</label>
+        <label class="option-item"><input type="radio" name="A1" value="Khối Marketing"><span class="option-dot"></span>Khối Marketing</label>
+        <label class="option-item"><input type="radio" name="A1" value="Khối Tài chính & Pháp chế"><span class="option-dot"></span>Khối Tài chính & Pháp chế</label>
+        <label class="option-item"><input type="radio" name="A1" value="Khối Nhượng quyền"><span class="option-dot"></span>Khối Nhượng quyền</label>
+        <label class="option-item"><input type="radio" name="A1" value="Đào tạo và Tuyển dụng Chuyên môn"><span class="option-dot"></span>Đào tạo và Tuyển dụng Chuyên môn</label>
+        <label class="option-item"><input type="radio" name="A1" value="BP Đào tạo Văn hóa / Quản lý"><span class="option-dot"></span>BP Đào tạo Văn hóa / Quản lý</label>
+        <label class="option-item"><input type="radio" name="A1" value="BP Thanh tra Chất lượng"><span class="option-dot"></span>BP Thanh tra Chất lượng</label>
+        <label class="option-item"><input type="radio" name="A1" value="BP Tìm kiếm và PTMB"><span class="option-dot"></span>BP Tìm kiếm và PTMB</label>
+        <label class="option-item"><input type="radio" name="A1" value="BP Công nghệ"><span class="option-dot"></span>BP Công nghệ</label>
+        <label class="option-item"><input type="radio" name="A1" value="BP Hành chính Nhân sự"><span class="option-dot"></span>BP Hành chính Nhân sự</label>
+        <label class="option-item"><input type="radio" name="A1" value="Khác"><span class="option-dot"></span>Khác</label>
+      </div>
+      <div class="error-msg">Vui lòng chọn bộ phận</div>
+    </div>
+
+    <div class="question" data-q="A2" data-required="true">
+      <div class="question-label required"><span class="q-id">A2.</span> Cấp bậc của bạn?</div>
+      <div class="options" data-field="A2" data-type="radio">
+        <label class="option-item"><input type="radio" name="A2" value="CTV / Nhân viên"><span class="option-dot"></span>Cộng tác viên (CTV) / Nhân viên</label>
+        <label class="option-item"><input type="radio" name="A2" value="Chuyên viên"><span class="option-dot"></span>Chuyên viên</label>
+        <label class="option-item"><input type="radio" name="A2" value="Trưởng phòng"><span class="option-dot"></span>Trưởng phòng</label>
+        <label class="option-item"><input type="radio" name="A2" value="Giám đốc Bộ phận (T-2)"><span class="option-dot"></span>Giám đốc Bộ phận (T-2)</label>
+        <label class="option-item"><input type="radio" name="A2" value="Giám đốc Khối (T-1)"><span class="option-dot"></span>Giám đốc Khối (T-1)</label>
+      </div>
+      <div class="error-msg">Vui lòng chọn cấp bậc</div>
+    </div>
+
+    <div class="question" data-q="A3" data-required="true">
+      <div class="question-label required"><span class="q-id">A3.</span> Nhóm tính chất JD của bạn là gì? <small style="color:var(--gray-400)">(Xem trong bản đề xuất thu nhập cá nhân)</small></div>
+      <div class="options" data-field="A3" data-type="radio">
+        <label class="option-item"><input type="radio" name="A3" value="Nhóm 1 — Tuyến đầu Trực tiếp"><span class="option-dot"></span>Nhóm 1 — Tuyến đầu Trực tiếp</label>
+        <label class="option-item"><input type="radio" name="A3" value="Nhóm 2 — Quản lý kinh doanh"><span class="option-dot"></span>Nhóm 2 — Quản lý kinh doanh</label>
+        <label class="option-item"><input type="radio" name="A3" value="Nhóm 3 — Hỗ trợ"><span class="option-dot"></span>Nhóm 3 — Hỗ trợ</label>
+        <label class="option-item"><input type="radio" name="A3" value="Chưa rõ nhóm"><span class="option-dot"></span>Tôi chưa rõ nhóm của mình</label>
+      </div>
+      <div class="error-msg">Vui lòng chọn nhóm JD</div>
+    </div>
+
+    <div class="question" data-q="A4" data-required="true">
+      <div class="question-label required"><span class="q-id">A4.</span> Bạn đã đọc bản Đề xuất Thu nhập Cá nhân năm 2026 chưa?</div>
+      <div class="options" data-field="A4" data-type="radio">
+        <label class="option-item"><input type="radio" name="A4" value="Đã đọc và hiểu rõ"><span class="option-dot"></span>Đã đọc và hiểu rõ</label>
+        <label class="option-item"><input type="radio" name="A4" value="Đã đọc nhưng còn vài điểm chưa rõ"><span class="option-dot"></span>Đã đọc nhưng còn vài điểm chưa rõ</label>
+        <label class="option-item"><input type="radio" name="A4" value="Đã đọc nhưng chưa hiểu"><span class="option-dot"></span>Đã đọc nhưng chưa hiểu</label>
+        <label class="option-item"><input type="radio" name="A4" value="Chưa nhận được / Chưa đọc"><span class="option-dot"></span>Chưa nhận được / Chưa đọc</label>
+      </div>
+      <div class="error-msg">Vui lòng chọn một lựa chọn</div>
+    </div>
+  </div>
+
+  <!-- SECTION B -->
+  <div class="section" data-section="B">
+    <div class="section-card">
+      <div class="section-badge">PHẦN B</div>
+      <div class="section-title">Bạn hiểu chính sách thu nhập đến đâu?</div>
+      <div class="section-desc">Tự đánh giá thật — phần này giúp HR biết chỗ nào cần giải thích thêm</div>
+    </div>
+
+    <div class="question" data-q="B1" data-required="true">
+      <div class="question-label required"><span class="q-id">B1.</span> Tôi biết mình thuộc Nhóm JD nào, hiểu sự khác biệt giữa các nhóm và lý do mình được xếp vào nhóm đó.</div>
+      <div class="likert" data-field="B1"></div>
+      <div class="error-msg">Vui lòng chọn mức độ</div>
+    </div>
+
+    <div class="question" data-q="B2" data-required="true">
+      <div class="question-label required"><span class="q-id">B2.</span> Tôi hiểu rõ P1+P2 (gắn với trách nhiệm/SLA) và P3 (gắn với KPI) khác nhau như thế nào — bản chất, cách tính, và điều kiện để được nhận.</div>
+      <div class="likert" data-field="B2"></div>
+      <div class="error-msg">Vui lòng chọn mức độ</div>
+    </div>
+
+    <div class="question" data-q="B3" data-required="true">
+      <div class="question-label required"><span class="q-id">B3.</span> Tôi hiểu rõ thang xếp loại KPI 9 mức (A2 → C) và hệ số thưởng P3 tương ứng áp dụng cho nhóm JD của mình.</div>
+      <div class="likert" data-field="B3"></div>
+      <div class="error-msg">Vui lòng chọn mức độ</div>
+    </div>
+
+    <div class="question" data-q="B4" data-required="true">
+      <div class="question-label required"><span class="q-id">B4.</span> Tôi hiểu rõ hệ quả cụ thể khi không đạt SLA trong tháng: ảnh hưởng gì đến P1+P2 và xét thưởng năm.</div>
+      <div class="likert" data-field="B4"></div>
+      <div class="error-msg">Vui lòng chọn mức độ</div>
+    </div>
+  </div>
+
+  <!-- SECTION C -->
+  <div class="section" data-section="C">
+    <div class="section-card">
+      <div class="section-badge">PHẦN C</div>
+      <div class="section-title">Kiểm tra nhanh: Bạn tính thu nhập đúng chưa?</div>
+      <div class="section-desc">5 câu tình huống — chọn đáp án đúng theo hiểu biết của bạn. Không có đúng/sai ảnh hưởng đến thu nhập hay đánh giá.</div>
+    </div>
+
+    <div class="question" data-q="C1" data-required="true">
+      <div class="question-label required"><span class="q-id">C1.</span> Chị Lan thuộc Nhóm Hỗ trợ, tháng này đạt KPI xếp loại A2. Hệ số thưởng P3 cá nhân của chị Lan là bao nhiêu?</div>
+      <div class="options" data-field="C1" data-type="radio">
+        <label class="option-item"><input type="radio" name="C1" value="A"><span class="option-dot"></span>A. 120% — vì A2 là mức cao nhất</label>
+        <label class="option-item"><input type="radio" name="C1" value="B"><span class="option-dot"></span>B. 100% — Nhóm Hỗ trợ: A2/A1/A đều bằng 100%, phần tăng thêm đến từ hệ số hiệu quả Công ty</label>
+        <label class="option-item"><input type="radio" name="C1" value="C"><span class="option-dot"></span>C. 110%</label>
+        <label class="option-item"><input type="radio" name="C1" value="D"><span class="option-dot"></span>D. Nhóm Hỗ trợ không có hệ số thưởng KPI</label>
+      </div>
+      <div class="error-msg">Vui lòng chọn một đáp án</div>
+    </div>
+
+    <div class="question" data-q="C2" data-required="true">
+      <div class="question-label required"><span class="q-id">C2.</span> Anh Nam thuộc Nhóm Tuyến đầu Trực tiếp, đạt KPI xếp loại B1. Hệ số thưởng P3 của anh Nam là:</div>
+      <div class="options" data-field="C2" data-type="radio">
+        <label class="option-item"><input type="radio" name="C2" value="A"><span class="option-dot"></span>A. 95%</label>
+        <label class="option-item"><input type="radio" name="C2" value="B"><span class="option-dot"></span>B. 90%</label>
+        <label class="option-item"><input type="radio" name="C2" value="C"><span class="option-dot"></span>C. 85%</label>
+        <label class="option-item"><input type="radio" name="C2" value="D"><span class="option-dot"></span>D. 100%</label>
+      </div>
+      <div class="error-msg">Vui lòng chọn một đáp án</div>
+    </div>
+
+    <div class="question" data-q="C3" data-required="true">
+      <div class="question-label required"><span class="q-id">C3.</span> Tháng này bộ phận bạn không chốt được dữ liệu KPI đúng hạn. Điều gì xảy ra với tiền P3 tháng đó?</div>
+      <div class="options" data-field="C3" data-type="radio">
+        <label class="option-item"><input type="radio" name="C3" value="A"><span class="option-dot"></span>A. Vẫn được chi bình thường như tháng trước</label>
+        <label class="option-item"><input type="radio" name="C3" value="B"><span class="option-dot"></span>B. P3 bị tạm hoãn — chi sau khi dữ liệu được chốt lại đúng quy định</label>
+        <label class="option-item"><input type="radio" name="C3" value="C"><span class="option-dot"></span>C. P3 bị mất luôn, không bù lại được</label>
+        <label class="option-item"><input type="radio" name="C3" value="D"><span class="option-dot"></span>D. Quản lý tự quyết mức chi</label>
+      </div>
+      <div class="error-msg">Vui lòng chọn một đáp án</div>
+    </div>
+
+    <div class="question" data-q="C4" data-required="true">
+      <div class="question-label required"><span class="q-id">C4.</span> Phát biểu nào ĐÚNG về SLA và KPI?</div>
+      <div class="options" data-field="C4" data-type="radio">
+        <label class="option-item"><input type="radio" name="C4" value="A"><span class="option-dot"></span>A. SLA và KPI đều ảnh hưởng đến P3 (lương hiệu quả)</label>
+        <label class="option-item"><input type="radio" name="C4" value="B"><span class="option-dot"></span>B. SLA ảnh hưởng P1+P2 (lương trách nhiệm); KPI ảnh hưởng P3 (lương hiệu quả) — hai phần độc lập</label>
+        <label class="option-item"><input type="radio" name="C4" value="C"><span class="option-dot"></span>C. Chỉ KPI mới ảnh hưởng đến tổng thu nhập</label>
+        <label class="option-item"><input type="radio" name="C4" value="D"><span class="option-dot"></span>D. SLA chỉ áp dụng cho Nhóm Tuyến đầu Trực tiếp</label>
+      </div>
+      <div class="error-msg">Vui lòng chọn một đáp án</div>
+    </div>
+
+    <div class="question" data-q="C5" data-required="true">
+      <div class="question-label required"><span class="q-id">C5.</span> Anh Tùng là SM (Quản lý Salon) — Nhóm Tuyến đầu Trực tiếp. Phát biểu nào ĐÚNG về thu nhập của anh?</div>
+      <div class="options" data-field="C5" data-type="radio">
+        <label class="option-item"><input type="radio" name="C5" value="A"><span class="option-dot"></span>A. P3 của anh bị giới hạn bởi trần ngân sách hàng tháng</label>
+        <label class="option-item"><input type="radio" name="C5" value="B"><span class="option-dot"></span>B. Anh Tùng không có trần thu nhập cá nhân — làm tốt hơn, thu nhập tăng không giới hạn</label>
+        <label class="option-item"><input type="radio" name="C5" value="C"><span class="option-dot"></span>C. P1+P2 chiếm 80–100% lương deal, giống Nhóm Hỗ trợ</label>
+        <label class="option-item"><input type="radio" name="C5" value="D"><span class="option-dot"></span>D. Anh Tùng không có P1+P2 cố định</label>
+      </div>
+      <div class="error-msg">Vui lòng chọn một đáp án</div>
+    </div>
+
+    <div class="question" data-q="C6">
+      <div class="question-label"><span class="q-id">C6.</span> Có phần nào trong cách tính thu nhập mà bạn vẫn chưa chắc hoặc muốn có ví dụ minh họa thêm không?</div>
+      <textarea class="text-input" rows="3" placeholder="Ghi cụ thể (tối đa 300 ký tự)..." data-field="C6" maxlength="300"></textarea>
+      <div class="char-count"><span id="c6-count">0</span>/300</div>
+    </div>
+  </div>
+
+  <!-- SECTION D -->
+  <div class="section" data-section="D">
+    <div class="section-card">
+      <div class="section-badge">PHẦN D</div>
+      <div class="section-title">Mức thu nhập đề xuất có phù hợp không?</div>
+      <div class="section-desc">Đánh giá thật về số tiền và cơ cấu bạn được đề xuất</div>
+    </div>
+
+    <div class="question" data-q="D1" data-required="true">
+      <div class="question-label required"><span class="q-id">D1.</span> Tổng thu nhập được đề xuất xứng đáng với vai trò và trách nhiệm tôi đang đảm nhận.</div>
+      <div class="likert" data-field="D1"></div>
+      <div class="error-msg">Vui lòng chọn mức độ</div>
+    </div>
+
+    <div class="question" data-q="D2" data-required="true">
+      <div class="question-label required"><span class="q-id">D2.</span> Tỷ lệ giữa phần cố định (P1+P2) và phần theo kết quả (P3) là hợp lý với tính chất công việc của tôi.</div>
+      <div class="likert" data-field="D2"></div>
+      <div class="error-msg">Vui lòng chọn mức độ</div>
+    </div>
+
+    <div class="question" data-q="D3" data-required="true">
+      <div class="question-label required"><span class="q-id">D3.</span> Thu nhập đề xuất của tôi công bằng so với đồng nghiệp cùng cấp, cùng tính chất công việc trong Công ty.</div>
+      <div class="likert" data-field="D3"></div>
+      <div class="error-msg">Vui lòng chọn mức độ</div>
+    </div>
+  </div>
+
+  <!-- SECTION E -->
+  <div class="section" data-section="E">
+    <div class="section-card">
+      <div class="section-badge">PHẦN E</div>
+      <div class="section-title">Các tiêu chuẩn SLA có rõ không?</div>
+      <div class="section-desc">SLA là điều kiện để nhận 100% P1+P2 — bạn có nắm rõ không?</div>
+    </div>
+
+    <div class="question" data-q="E1" data-required="true">
+      <div class="question-label required"><span class="q-id">E1.</span> Tôi biết chính xác mình cần làm gì để được đánh giá là "Đạt" SLA mỗi tháng.</div>
+      <div class="likert" data-field="E1"></div>
+      <div class="error-msg">Vui lòng chọn mức độ</div>
+    </div>
+
+    <div class="question" data-q="E2" data-required="true">
+      <div class="question-label required"><span class="q-id">E2.</span> Ngưỡng tối thiểu trong SLA của tôi (ví dụ: 90%) là hợp lý và có thể đạt được trong điều kiện thực tế.</div>
+      <div class="likert" data-field="E2"></div>
+      <div class="error-msg">Vui lòng chọn mức độ</div>
+    </div>
+
+    <div class="question" data-q="E3" data-required="true">
+      <div class="question-label required"><span class="q-id">E3.</span> Tôi tin rằng cách đo lường và đánh giá SLA là khách quan, không phụ thuộc vào cảm tính của người quản lý.</div>
+      <div class="likert" data-field="E3"></div>
+      <div class="error-msg">Vui lòng chọn mức độ</div>
+    </div>
+
+    <div class="question" data-q="E4" data-required="true">
+      <div class="question-label required"><span class="q-id">E4.</span> Trong các SLA của bạn, có SLA nào mà kết quả phụ thuộc nhiều vào bộ phận khác hoặc yếu tố ngoài tầm kiểm soát của bạn không?</div>
+      <div class="options" data-field="E4" data-type="radio">
+        <label class="option-item"><input type="radio" name="E4" value="Có — và điều đó làm tôi cảm thấy thiếu công bằng"><span class="option-dot"></span>Có — và điều đó làm tôi cảm thấy thiếu công bằng</label>
+        <label class="option-item"><input type="radio" name="E4" value="Có — nhưng tôi chấp nhận được"><span class="option-dot"></span>Có — nhưng tôi chấp nhận được</label>
+        <label class="option-item"><input type="radio" name="E4" value="Không — tất cả đều trong tầm kiểm soát của tôi"><span class="option-dot"></span>Không — tất cả đều trong tầm kiểm soát của tôi</label>
+      </div>
+      <div class="error-msg">Vui lòng chọn một lựa chọn</div>
+    </div>
+  </div>
+
+  <!-- SECTION F -->
+  <div class="section" data-section="F">
+    <div class="section-card">
+      <div class="section-badge">PHẦN F</div>
+      <div class="section-title">KPI và thu nhập theo kết quả (P3) có hợp lý không?</div>
+      <div class="section-desc">P3 là phần thu nhập bạn tự tạo ra bằng kết quả — bạn thấy hệ thống này thế nào?</div>
+    </div>
+
+    <div class="question" data-q="F1" data-required="true">
+      <div class="question-label required"><span class="q-id">F1.</span> Các chỉ số KPI được giao phản ánh đúng công việc và trách nhiệm thực tế của vị trí tôi.</div>
+      <div class="likert" data-field="F1"></div>
+      <div class="error-msg">Vui lòng chọn mức độ</div>
+    </div>
+
+    <div class="question" data-q="F2" data-required="true">
+      <div class="question-label required"><span class="q-id">F2.</span> Mục tiêu KPI tháng là thách thức nhưng có thể đạt được nếu tôi làm đúng hướng.</div>
+      <div class="likert" data-field="F2"></div>
+      <div class="error-msg">Vui lòng chọn mức độ</div>
+    </div>
+
+    <div class="question" data-q="F3" data-required="true">
+      <div class="question-label required"><span class="q-id">F3.</span> Tôi tin tưởng rằng nếu đạt KPI, phần P3 sẽ được chi trả đúng theo chính sách.</div>
+      <div class="likert" data-field="F3"></div>
+      <div class="error-msg">Vui lòng chọn mức độ</div>
+    </div>
+
+    <div class="question" data-q="F4" data-required="true">
+      <div class="question-label required"><span class="q-id">F4.</span> Dữ liệu để tính KPI của tôi là minh bạch, tôi có thể theo dõi tiến độ trong tháng.</div>
+      <div class="likert" data-field="F4"></div>
+      <div class="error-msg">Vui lòng chọn mức độ</div>
+    </div>
+
+    <div class="question" data-q="F5" id="q-F5">
+      <div class="question-label"><span class="q-id">F5.</span> <em>(Chỉ cho Nhóm Hỗ trợ)</em> Tôi thấy hợp lý khi P3 của mình gắn thêm với hệ số hiệu quả kinh doanh chung của Công ty — không chỉ kết quả cá nhân.</div>
+      <div class="likert" data-field="F5" data-has-na="true"></div>
+    </div>
+  </div>
+
+  <!-- SECTION G -->
+  <div class="section" data-section="G">
+    <div class="section-card">
+      <div class="section-badge">PHẦN G</div>
+      <div class="section-title">Bạn được giải thích đủ chưa?</div>
+      <div class="section-desc">Chính sách tốt nhưng truyền đạt kém thì cũng như không</div>
+    </div>
+
+    <div class="question" data-q="G1" data-required="true">
+      <div class="question-label required"><span class="q-id">G1.</span> Quản lý trực tiếp đã giải thích rõ ràng về cơ chế thu nhập của tôi và sẵn sàng trả lời khi tôi hỏi.</div>
+      <div class="likert" data-field="G1"></div>
+      <div class="error-msg">Vui lòng chọn mức độ</div>
+    </div>
+
+    <div class="question" data-q="G2" data-required="true">
+      <div class="question-label required"><span class="q-id">G2.</span> Tôi có đủ cơ hội để hỏi, phản hồi và góp ý về đề xuất thu nhập trước khi ký xác nhận.</div>
+      <div class="likert" data-field="G2"></div>
+      <div class="error-msg">Vui lòng chọn mức độ</div>
+    </div>
+
+    <div class="question" data-q="G3" data-required="true">
+      <div class="question-label required"><span class="q-id">G3.</span> Nhìn chung, cách Công ty xây dựng và công bố chính sách thu nhập lần này minh bạch và đáng tin cậy.</div>
+      <div class="likert" data-field="G3"></div>
+      <div class="error-msg">Vui lòng chọn mức độ</div>
+    </div>
+  </div>
+
+  <!-- SECTION H -->
+  <div class="section" data-section="H">
+    <div class="section-card">
+      <div class="section-badge">PHẦN H</div>
+      <div class="section-title">Đánh giá chung và góp ý</div>
+      <div class="section-desc">Phần cốt lõi nhất — nói thẳng, nói thật</div>
+    </div>
+
+    <div class="question" data-q="H1" data-required="true">
+      <div class="question-label required"><span class="q-id">H1.</span> Nhìn tổng thể, bạn hài lòng với cơ chế thu nhập được đề xuất ở mức nào?</div>
+      <div class="options" data-field="H1" data-type="radio">
+        <label class="option-item"><input type="radio" name="H1" value="5 — Rất hài lòng"><span class="option-dot"></span>5 sao — Rất hài lòng — tôi thấy công bằng và có động lực</label>
+        <label class="option-item"><input type="radio" name="H1" value="4 — Hài lòng"><span class="option-dot"></span>4 sao — Hài lòng — dù còn vài điểm nhỏ chưa ưng</label>
+        <label class="option-item"><input type="radio" name="H1" value="3 — Trung lập"><span class="option-dot"></span>3 sao — Trung lập — chấp nhận được, nhưng có kỳ vọng khác</label>
+        <label class="option-item"><input type="radio" name="H1" value="2 — Chưa hài lòng"><span class="option-dot"></span>2 sao — Chưa hài lòng — có vấn đề cần điều chỉnh</label>
+        <label class="option-item"><input type="radio" name="H1" value="1 — Rất không hài lòng"><span class="option-dot"></span>1 sao — Rất không hài lòng — cơ chế này không phù hợp với tôi</label>
+      </div>
+      <div class="error-msg">Vui lòng chọn mức độ hài lòng</div>
+    </div>
+
+    <div class="question" data-q="H2" data-required="true">
+      <div class="question-label required"><span class="q-id">H2.</span> Điều bạn muốn được cải thiện nhất là gì? <small style="color:var(--gray-400)">(Chọn tối đa 2)</small></div>
+      <div class="options" data-field="H2" data-type="checkbox" data-max="2">
+        <label class="option-item"><input type="checkbox" name="H2" value="Mức P1+P2 (phần thu nhập cố định)"><span class="option-check"></span>Mức P1+P2 (phần thu nhập cố định)</label>
+        <label class="option-item"><input type="checkbox" name="H2" value="Điều chỉnh KPI hoặc trọng số KPI"><span class="option-check"></span>Điều chỉnh KPI hoặc trọng số KPI</label>
+        <label class="option-item"><input type="checkbox" name="H2" value="Làm rõ hơn các tiêu chuẩn SLA"><span class="option-check"></span>Làm rõ hơn các tiêu chuẩn SLA</label>
+        <label class="option-item"><input type="checkbox" name="H2" value="Cải thiện nguồn dữ liệu / cách đo KPI"><span class="option-check"></span>Cải thiện nguồn dữ liệu / cách đo KPI</label>
+        <label class="option-item"><input type="checkbox" name="H2" value="Giải thích chính sách rõ hơn, có ví dụ cụ thể hơn"><span class="option-check"></span>Giải thích chính sách rõ hơn, có ví dụ cụ thể hơn</label>
+        <label class="option-item"><input type="checkbox" name="H2" value="Khác"><span class="option-check"></span>Khác</label>
+      </div>
+      <div class="error-msg">Vui lòng chọn ít nhất 1 mục</div>
+    </div>
+
+    <div class="question" data-q="H3" data-required="true">
+      <div class="question-label required"><span class="q-id">H3.</span> Cơ chế thu nhập này có tạo động lực để bạn gắn bó và cống hiến lâu dài không?</div>
+      <div class="options" data-field="H3" data-type="radio">
+        <label class="option-item"><input type="radio" name="H3" value="Có — tôi cảm thấy được ghi nhận"><span class="option-dot"></span>Có — tôi cảm thấy được ghi nhận và muốn cống hiến hết mình</label>
+        <label class="option-item"><input type="radio" name="H3" value="Có phần — nếu cải thiện tôi sẽ gắn bó hơn"><span class="option-dot"></span>Có phần — nếu một vài điểm được cải thiện, tôi sẽ gắn bó hơn</label>
+        <label class="option-item"><input type="radio" name="H3" value="Chưa rõ — cần quan sát thêm"><span class="option-dot"></span>Chưa rõ — cần quan sát thêm vài tháng</label>
+        <label class="option-item"><input type="radio" name="H3" value="Chưa — cơ chế hiện tại chưa đủ để tôi cam kết"><span class="option-dot"></span>Chưa — cơ chế hiện tại chưa đủ để tôi cam kết lâu dài</label>
+      </div>
+      <div class="error-msg">Vui lòng chọn một lựa chọn</div>
+    </div>
+
+    <div class="question" data-q="H4">
+      <div class="question-label"><span class="q-id">H4.</span> Bạn có điều gì muốn nói thẳng với Ban Nhân sự / Ban Lãnh đạo về chính sách thu nhập lần này không? Viết thẳng — mọi ý kiến đều được tiếp nhận nghiêm túc.</div>
+      <textarea class="text-input" rows="4" placeholder="Chia sẻ tự do — không giới hạn..." data-field="H4"></textarea>
+    </div>
+
+    <div class="question" data-q="H5" data-required="true">
+      <div class="question-label required"><span class="q-id">H5.</span> Bạn có muốn được trao đổi riêng với Nhân sự về cơ chế thu nhập của mình không?</div>
+      <div class="options" data-field="H5" data-type="radio">
+        <label class="option-item"><input type="radio" name="H5" value="Có — tôi muốn trao đổi trực tiếp"><span class="option-dot"></span>Có — tôi muốn trao đổi trực tiếp (Liên hệ HR, bảo mật tuyệt đối)</label>
+        <label class="option-item"><input type="radio" name="H5" value="Không cần — khảo sát này đã đủ"><span class="option-dot"></span>Không cần — khảo sát này đã đủ để tôi chia sẻ</label>
+      </div>
+      <div class="error-msg">Vui lòng chọn một lựa chọn</div>
+    </div>
+  </div>
+
+  <!-- THANK YOU -->
+  <div class="section" data-section="done">
+    <div class="section-card">
+      <div class="thank-you">
+        <div class="icon">&#10003;</div>
+        <h2>Cảm ơn bạn đã hoàn thành!</h2>
+        <p>Câu trả lời của bạn đã được ghi nhận. Kết quả khảo sát sẽ được tổng hợp và trình bày lên Ban Lãnh đạo. Mọi điều chỉnh sẽ được thông báo công khai kèm lý giải rõ ràng.</p>
+        <p style="margin-top:16px; color:var(--navy); font-weight:600;">30Shine — Điểm Tựa Cho Việc Lớn</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Navigation -->
+<div class="nav-bar" id="nav-bar">
+  <button class="btn btn-back" id="btn-back" onclick="navigate(-1)">Quay lại</button>
+  <button class="btn btn-next" id="btn-next" onclick="navigate(1)">Tiếp tục</button>
+</div>
+
+<!-- Loading -->
+<div class="loading-overlay" id="loading">
+  <div class="spinner"></div>
+  <div style="font-weight:600;color:var(--navy)">Đang gửi...</div>
+</div>
+
+<script>
+// ============================================================
+// CONFIG — Thay URL Google Apps Script vào đây
+// ============================================================
+const GOOGLE_SCRIPT_URL = '';
+
+const SECTIONS = ['intro','A','B','C','D','E','F','G','H','done'];
+const SECTION_LABELS = {
+  intro: 'Giới thiệu',
+  A: 'A — Thông tin',
+  B: 'B — Hiểu biết',
+  C: 'C — Kiểm tra',
+  D: 'D — Thu nhập',
+  E: 'E — SLA',
+  F: 'F — KPI/P3',
+  G: 'G — Truyền thông',
+  H: 'H — Tổng kết',
+  done: 'Hoàn thành'
+};
+
+let currentIdx = 0;
+const formData = {};
+
+// ============================================================
+// INIT
+// ============================================================
+document.addEventListener('DOMContentLoaded', () => {
+  buildLikerts();
+  buildProgressSteps();
+  setupRadioClicks();
+  setupCheckboxClicks();
+  setupTextCounters();
+  updateUI();
+});
+
+function buildLikerts() {
+  const labels = ['Chưa biết gì', '', 'Hiểu một phần', '', 'Hiểu rõ'];
+  const labelsAgree = ['Rất không\nđồng ý', '', 'Trung lập', '', 'Rất\nđồng ý'];
+
+  document.querySelectorAll('.likert').forEach(el => {
+    const field = el.dataset.field;
+    const hasNA = el.dataset.hasNa === 'true';
+    const isAgree = !['B1','B2','B3','B4'].includes(field);
+    const lbl = isAgree ? labelsAgree : labels;
+
+    let html = '';
+    for (let i = 1; i <= 5; i++) {
+      html += `<div class="likert-item" data-val="${i}" onclick="selectLikert(this,'${field}',${i})">
+        <div class="likert-circle">${i}</div>
+        <div class="likert-label">${lbl[i-1]}</div>
+      </div>`;
+    }
+    if (hasNA) {
+      html += `<div class="likert-item" data-val="N/A" onclick="selectLikert(this,'${field}','N/A')">
+        <div class="likert-circle" style="font-size:11px">N/A</div>
+        <div class="likert-label">Không áp dụng</div>
+      </div>`;
+    }
+    el.innerHTML = html;
+  });
+}
+
+function buildProgressSteps() {
+  const wrap = document.getElementById('progress-steps');
+  const steps = SECTIONS.filter(s => s !== 'intro' && s !== 'done');
+  wrap.innerHTML = steps.map(s => `<div class="progress-step" data-step="${s}"></div>`).join('');
+}
+
+// ============================================================
+// INTERACTIONS
+// ============================================================
+function selectLikert(el, field, val) {
+  el.parentElement.querySelectorAll('.likert-item').forEach(i => i.classList.remove('selected'));
+  el.classList.add('selected');
+  formData[field] = val;
+  clearError(field);
+}
+
+function setupRadioClicks() {
+  document.querySelectorAll('.options[data-type="radio"]').forEach(group => {
+    group.querySelectorAll('.option-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const input = item.querySelector('input');
+        const field = input.name;
+        group.querySelectorAll('.option-item').forEach(i => i.classList.remove('selected'));
+        item.classList.add('selected');
+        input.checked = true;
+        formData[field] = input.value;
+        clearError(field);
+        if (field === 'A3') toggleF5();
+      });
+    });
+  });
+}
+
+function setupCheckboxClicks() {
+  document.querySelectorAll('.options[data-type="checkbox"]').forEach(group => {
+    const maxSel = parseInt(group.dataset.max) || 99;
+    group.querySelectorAll('.option-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const input = item.querySelector('input');
+        const field = input.name;
+        const selected = group.querySelectorAll('.option-item.selected');
+
+        if (item.classList.contains('selected')) {
+          item.classList.remove('selected');
+          input.checked = false;
+        } else {
+          if (selected.length >= maxSel) return;
+          item.classList.add('selected');
+          input.checked = true;
+        }
+
+        const vals = [];
+        group.querySelectorAll('input:checked').forEach(cb => vals.push(cb.value));
+        formData[field] = vals.join('; ');
+        if (vals.length > 0) clearError(field);
+      });
+    });
+  });
+}
+
+function setupTextCounters() {
+  const c6 = document.querySelector('[data-field="C6"]');
+  if (c6) c6.addEventListener('input', () => {
+    document.getElementById('c6-count').textContent = c6.value.length;
+    formData['C6'] = c6.value;
+  });
+  const h4 = document.querySelector('[data-field="H4"]');
+  if (h4) h4.addEventListener('input', () => { formData['H4'] = h4.value; });
+  const a0 = document.querySelector('[data-field="A0"]');
+  if (a0) a0.addEventListener('input', () => {
+    formData['A0'] = a0.value;
+    if (a0.value.trim()) clearError('A0');
+  });
+}
+
+function toggleF5() {
+  const f5 = document.getElementById('q-F5');
+  if (!f5) return;
+  const isNhom3 = formData['A3'] && formData['A3'].includes('Nhóm 3');
+  if (isNhom3) {
+    f5.classList.remove('hidden');
+    f5.dataset.required = 'true';
+  } else {
+    f5.classList.add('hidden');
+    f5.dataset.required = '';
+    delete formData['F5'];
+  }
+}
+
+function clearError(field) {
+  const q = document.querySelector(`[data-q="${field}"]`);
+  if (q) q.classList.remove('error');
+}
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function navigate(dir) {
+  if (dir === 1) {
+    const section = SECTIONS[currentIdx];
+    if (section !== 'intro' && section !== 'done') {
+      if (!validateSection(section)) return;
+    }
+    if (SECTIONS[currentIdx + 1] === 'done') {
+      submitForm();
+      return;
+    }
+  }
+  currentIdx = Math.max(0, Math.min(SECTIONS.length - 1, currentIdx + dir));
+  updateUI();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function validateSection(section) {
+  const sectionEl = document.querySelector(`[data-section="${section}"]`);
+  const questions = sectionEl.querySelectorAll('.question[data-required="true"]');
+  let valid = true;
+
+  questions.forEach(q => {
+    if (q.classList.contains('hidden')) return;
+    const qId = q.dataset.q;
+    const val = formData[qId];
+    if (!val || (typeof val === 'string' && !val.trim())) {
+      q.classList.add('error');
+      valid = false;
+    } else {
+      q.classList.remove('error');
+    }
+  });
+
+  if (!valid) {
+    const firstErr = sectionEl.querySelector('.question.error');
+    if (firstErr) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  return valid;
+}
+
+function updateUI() {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  const curr = document.querySelector(`[data-section="${SECTIONS[currentIdx]}"]`);
+  if (curr) curr.classList.add('active');
+
+  const btnBack = document.getElementById('btn-back');
+  const btnNext = document.getElementById('btn-next');
+  const navBar = document.getElementById('nav-bar');
+  const isIntro = currentIdx === 0;
+  const isLast = SECTIONS[currentIdx + 1] === 'done';
+  const isDone = SECTIONS[currentIdx] === 'done';
+
+  btnBack.style.display = isIntro || isDone ? 'none' : 'block';
+  navBar.style.display = isDone ? 'none' : 'flex';
+
+  if (isIntro) {
+    btnNext.textContent = 'Bắt đầu khảo sát';
+    btnNext.className = 'btn btn-next';
+  } else if (isLast) {
+    btnNext.textContent = 'Gửi khảo sát';
+    btnNext.className = 'btn btn-submit';
+  } else {
+    btnNext.textContent = 'Tiếp tục';
+    btnNext.className = 'btn btn-next';
+  }
+
+  const total = SECTIONS.length - 2;
+  const current = Math.max(0, currentIdx - 1);
+  const pct = isDone ? 100 : Math.round((current / total) * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-pct').textContent = pct + '%';
+  document.getElementById('progress-text').textContent = SECTION_LABELS[SECTIONS[currentIdx]] || '';
+
+  document.querySelectorAll('.progress-step').forEach(step => {
+    const stepIdx = SECTIONS.indexOf(step.dataset.step);
+    step.classList.remove('done', 'active');
+    if (stepIdx < currentIdx) step.classList.add('done');
+    else if (stepIdx === currentIdx) step.classList.add('active');
+  });
+
+  document.querySelector('.progress-wrap').style.display = isDone ? 'none' : 'block';
+}
+
+// ============================================================
+// SUBMIT
+// ============================================================
+async function submitForm() {
+  if (!validateSection(SECTIONS[currentIdx])) return;
+
+  formData['timestamp'] = new Date().toISOString();
+
+  const loading = document.getElementById('loading');
+  loading.classList.add('show');
+
+  try {
+    if (GOOGLE_SCRIPT_URL) {
+      await fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData)
+      });
+    } else {
+      console.log('Survey data (demo mode):', JSON.stringify(formData, null, 2));
+      await new Promise(r => setTimeout(r, 1000));
+    }
+    currentIdx = SECTIONS.indexOf('done');
+    updateUI();
+  } catch (err) {
+    alert('Có lỗi khi gửi dữ liệu. Vui lòng thử lại.');
+    console.error(err);
+  } finally {
+    loading.classList.remove('show');
+  }
+}
+</script>
+
+</body>
+</html>
